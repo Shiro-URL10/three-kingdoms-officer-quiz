@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171416">
+  <meta name="description" content="黄巾の乱から三国統一まで。100名の人物を概要から当てる、1セット10問の三国志クイズ。">
+  <title>三国志武将クイズ</title>
+  <link rel="icon" href="./assets/seal.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="seal" aria-hidden="true">三</span>
+        <span>三国志武将クイズ</span>
+      </div>
+      <button class="quiet-button" id="open-sources" type="button">出典・参考資料</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="site-title">
+      <div class="hero-content">
+        <p class="era"><span aria-hidden="true"></span> 184–280年</p>
+        <h1 id="site-title">三国志武将クイズ</h1>
+        <p class="hero-subtitle">黄巾の乱から、西晋による三国統一まで。</p>
+        <p class="hero-format"><strong>100</strong> 人収録 <span aria-hidden="true">・</span> 1セット <strong>10</strong> 問</p>
+      </div>
+    </section>
+
+    <div class="play-layout">
+      <section class="panel question-panel" id="quiz" aria-labelledby="question-heading">
+        <div class="question-header">
+          <h2 id="question-heading" tabindex="-1">この人物は誰？</h2>
+          <span class="mobile-position">第 <strong id="mobile-number">01</strong> / 10 問</span>
+        </div>
+        <div class="clue">
+          <p class="clue-label">人物の概要</p>
+          <p class="clue-text" id="clue"></p>
+        </div>
+        <div class="choices" id="choices" role="group" aria-label="人物名の選択肢"></div>
+        <div class="feedback" id="feedback" role="status" hidden>
+          <p id="verdict" class="verdict"></p>
+          <p id="answer-meta" class="answer-meta"></p>
+          <p id="explanation" class="explanation"></p>
+        </div>
+        <button class="primary-button" id="submit" type="button" disabled>回答する</button>
+      </section>
+
+      <section class="panel results-panel" id="results" aria-labelledby="results-heading" hidden>
+        <h2 id="results-heading" tabindex="-1">セット終了</h2>
+        <div class="results-top">
+          <p class="final-score"><strong id="final-score"></strong><span> / 10 問正解</span></p>
+          <button class="primary-button" id="next-round" type="button">次の10問へ</button>
+        </div>
+        <h3>回答を振り返る</h3>
+        <ul class="review-list" id="review-list"></ul>
+      </section>
+
+      <aside class="side-column" aria-label="出題と正解の記録">
+        <section class="panel progress-panel" aria-labelledby="progress-heading">
+          <h2 id="progress-heading">セットの進捗</h2>
+          <div class="counter-row">
+            <p><span>問題</span> <strong id="question-number">01</strong><span class="counter-total"> / 10</span></p>
+            <p><span>正解</span> <strong id="score">0</strong></p>
+          </div>
+          <ol class="question-grid" id="question-grid" aria-label="全10問の進捗"></ol>
+          <p class="progress-key" aria-hidden="true"><span><i class="dot current"></i>出題中</span><span><i class="dot correct"></i>正解</span><span><i class="dot wrong"></i>不正解</span></p>
+        </section>
+
+        <section class="panel pool-panel" aria-labelledby="pool-heading">
+          <div class="pool-heading">
+            <h2 id="pool-heading">人物の出題状況</h2>
+            <p><strong id="seen-count">0</strong> / 100</p>
+          </div>
+          <progress id="pool-progress" value="0" max="100" aria-label="一巡するまでに回答した人物数"></progress>
+          <p>続けて遊ぶと、100人を一巡するまで同じ人物は出題されません。</p>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="page-footer">
+      <p>キーボード操作 <kbd>1</kbd>–<kbd>4</kbd> で選択 <span aria-hidden="true">·</span> <kbd>Enter</kbd> で確定</p>
+    </footer>
+  </main>
+
+  <dialog class="panel references-dialog" id="sources" aria-labelledby="sources-heading">
+    <div class="dialog-header">
+      <h2 id="sources-heading">出典・参考資料</h2>
+      <button class="quiet-button" id="close-sources" type="button">閉じる</button>
+    </div>
+    <div class="dialog-body">
+      <p>184年から280年までに活動した人物を対象に、正史の人物伝などをもとに出題しています。背景は時代をイメージしたイラストです。</p>
+      <ul id="reference-list"></ul>
+    </div>
+  </dialog>
+</body>
+</html>
